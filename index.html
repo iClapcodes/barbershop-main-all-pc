@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <title>Klikkogklipp Barbershop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg-dark: #f3f3f3;
+      --bg-section: #ffffff;
+      --card: #ffffff;
+      --gold: #d4af37;
+      --gold-soft: #c89a2b;
+      --text-light: #222222;
+      --text-muted: #666666;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .offer-banner {
+      background: #fff8e2;
+      color: #8a6b12;
+      text-align: center;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-bottom: 1px solid #f0e0b0;
+    }
+    .offer-banner strong { color: #b88a1a; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    /* LOGO IMAGE */
+    .logo-img {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      color: #333;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    nav a:hover {
+      background: #f5f5f5;
+      color: var(--gold-soft);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px 70px;
+      background:
+        linear-gradient(to bottom, rgba(255,255,255,0.2), rgba(255,255,255,0.9)),
+        url("https://klikkogklipp.z1.web.core.windows.net/hero.jpeg") center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      text-align: center;
+      color: #111;
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 0.95rem;
+      color: #030303;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-soft);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.12s ease;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--gold-soft);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      background: #fff7e0;
+    }
+
+    .section {
+      max-width: 980px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+      color: #222;
+    }
+
+    .section-subtitle {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid #ececec;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 1rem;
+      color: var(--gold-soft);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .offers-box {
+      background: #fffdf5;
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 1px solid rgba(212,175,55,0.35);
+    }
+
+    .offers-box ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .offers-box li + li { margin-top: 6px; }
+
+    .highlight { color: var(--gold-soft); font-weight: 600; }
+
+    .price-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 14px 0 0;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #ececec;
+      padding: 10px 14px;
+    }
+
+    .price-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .price-list li:last-child {
+      border-bottom: none;
+    }
+
+    .price-list span:last-child { color: var(--text-muted); }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #e5e5e5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      object-fit: cover;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .testimonial {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid #ececec;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    .testimonial span {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      font-weight: 600;
+      color: var(--gold-soft);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 14px;
+      align-items: start;
+    }
+
+    .contact-left p {
+      margin: 5px 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact-left strong { color: #222; }
+
+    .contact-left a {
+      color: var(--gold-soft);
+      text-decoration: none;
+    }
+
+    .contact-left a:hover { text-decoration: underline; }
+
+    iframe {
+      width: 100%;
+      min-height: 260px;
+      border-radius: 12px;
+      border: 1px solid #ececec;
+      background: #fff;
+    }
+
+    footer {
+      border-top: 1px solid #e5e5e5;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+      background: #ffffff;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 720px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .hero {
+        padding-top: 50px;
+        padding-bottom: 50px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="offer-banner">
+    <strong>Tilbud:</strong> Klippekort – 6. klipp -50% • Ta med en venn og få 20 kr rabatt hver
+  </div>
+
+  <header>
+    <div class="header-inner">
+
+      <!-- ✅ UPDATED LOGO -->
+      <div class="logo-wrap">
+        <img src="https://klikkogklipp.z1.web.core.windows.net/logo.jpeg"
+             alt="Klikkogklipp Logo"
+             class="logo-img">
+      </div>
+
+      <nav>
+        <a href="#about">Om oss</a>
+        <a href="#services">Tjenester</a>
+        <a href="#prices">Priser</a>
+        <a href="#gallery">Galleri</a>
+        <a href="#contact">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-kicker">Nesbru • Akershus</div>
+      <h1>Fresh fade. Ny frisyre. Klikkogklipp Nesbru.</h1>
+      <p>Din lokale barbersalong på 7E Fekjan. Åpent hver dag 10:00–22:00.</p>
+      <div class="hero-buttons">
+        <a href="booking.html" class="btn btn-primary">Bestill time</a>
+        <a href="tel:96655065" class="btn btn-outline">Ring oss</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2>Om Klikkogklipp</h2>
+    <p class="section-subtitle">
+      Klikkogklipp er en moderne barbersalong i Nesbru, Akershus. Vår barbershop der kvalitet, erfaring og ekte håndverk står i sentrum.
+      Hos oss møter du et dedikert team av fagutdannede barbere med erfaring innen herreklipp, skjeggforming og tradisjonelle barberteknikker.
+
+    </p>
+  </section>
+
+  <section id="services" class="section">
+    <h2>Tjenester</h2>
+    <p class="section-subtitle">Alt du trenger for en fresh look – hår, skjegg og styling.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Hårklipp</h3>
+        <p>Skin fade, klassisk klipp eller ny frisyre – tilpasset stil og ønske.</p>
+      </div>
+      <div class="card">
+        <h3>Skjeggtrimm</h3>
+        <p>Form, linjer og lengde med fokus på detaljer.</p>
+      </div>
+      <div class="card">
+        <h3>Pakke: hår + skjegg</h3>
+        <p>Full pakke med både klipp og skjegg.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Tilbud</h2>
+    <p class="section-subtitle">Spør oss i salongen for å registrere rabatt og klippekort.</p>
+
+    <div class="offers-box">
+      <ul>
+        <li><span class="highlight">Klippekort:</span> 6. klipp til halv pris.</li>
+        <li><span class="highlight">Ta med en venn:</span> begge får 20 kr rabatt.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="prices" class="section">
+    <h2>Priser</h2>
+    <p class="section-subtitle">Enkle og transparente priser.</p>
+
+    <ul class="price-list">
+      <li><span>Herreklipp</span> <span>490 kr</span></li>
+      <li><span>Skjeggtrimm</span> <span>250 kr</span></li>
+      <li><span>Skin fade / taper fade</span> <span>500 kr</span></li>
+      <li><span>Barn (under 12 år)</span> <span>399 kr</span></li>
+    </ul>
+  </section>
+
+  <section id="gallery" class="section">
+    <h2>Galleri</h2>
+    <p class="section-subtitle">Våres lokale</p>
+
+    <div class="gallery">
+      <img src="https://klikkogklipp.z1.web.core.windows.net/IMG_5610.jpeg">
+      <img src="https://klikkogklipp.z1.web.core.windows.net/IMG_5611.jpeg">
+      <img src="https://klikkogklipp.z1.web.core.windows.net/1250x800.jpeg">
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Kontakt & beliggenhet</h2>
+
+    <div class="contact-grid">
+      <div class="contact-left">
+
+        <p><strong>Adresse:</strong><br>
+          7E Fekjan<br>
+          Nesbru, Akershus 1394
+        </p>
+
+        <p><strong>Telefon:</strong> <a href="tel:96655065">96 65 50 65</a></p>
+
+        <p><strong>E-post:</strong>
+          <a href="mailto:klikkogklipp@gmail.com">klikkogklipp@gmail.com</a>
+        </p>
+
+        <p><strong>Åpningstider:</strong><br>
+          Hver dag: 10:00–22:00</p>
+
+        <p class="social">
+          <strong>Følg oss:</strong><br>
+          <a href="https://www.instagram.com/klikkogklipp" target="_blank">Instagram</a>
+          <a href="https://www.tiktok.com/@klikk_klipp4" target="_blank">TikTok</a>
+        </p>
+      </div>
+
+      <iframe src="https://www.google.com/maps?q=7E%20Fekjan%2C%20Nesbru%201394&output=embed"></iframe>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Klikkogklipp Barbershop – Alle rettigheter reservert.
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+</body>
+</html>
